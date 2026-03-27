@@ -1,0 +1,4 @@
+package com.prova.cartellaesattoriale.repository.cartellaEsattoriale;
+
+public class CostumCartellaEsattorialeRepositoryImpl implements CostumCartellaEsattorialeRepository{
+}
