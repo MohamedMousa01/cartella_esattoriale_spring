@@ -3,37 +3,48 @@ package com.prova.cartellaesattoriale.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "contribuente")
-public class Contribuente {
-
+public class Contribuente
+{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "nome")
+    @Column(name = "nome", nullable = false)
     private String nome;
 
-    @Column(name = "cognome")
+    @Column(name = "cognome", nullable = false)
     private String cognome;
 
-    @Column(name = "datadinascita")
+    @Column(name = "dataDiNascita", nullable = false)
     private LocalDate dataDiNascita;
 
-    @Column(name = "codicefiscale")
+    @Column(name = "codiceFiscale", unique = true, length = 16, nullable = false)
     private String codiceFiscale;
 
-    @Column(name = "indirizzo")
+    @Column(name = "indirizzo", nullable = false)
     private String indirizzo;
 
-    private List<CartellaEsattoriale> cartelleEsattoriali;
+    @OneToMany(mappedBy = "contribuente", fetch = FetchType.LAZY)
+    private Set<CartellaEsattoriale> cartelle = new HashSet<>();
 
-    public Contribuente(){}
+    public Contribuente() {}
 
     public Contribuente(String nome, String cognome, LocalDate dataDiNascita, String codiceFiscale, String indirizzo) {
+        this.nome = nome;
+        this.cognome = cognome;
+        this.dataDiNascita = dataDiNascita;
+        this.codiceFiscale = codiceFiscale;
+        this.indirizzo = indirizzo;
+    }
+
+    public Contribuente(Long id, String nome, String cognome, LocalDate dataDiNascita, String codiceFiscale, String indirizzo) {
+        this.id = id;
         this.nome = nome;
         this.cognome = cognome;
         this.dataDiNascita = dataDiNascita;
@@ -89,11 +100,11 @@ public class Contribuente {
         this.indirizzo = indirizzo;
     }
 
-    public List<CartellaEsattoriale> getCartelleEsattoriali() {
-        return cartelleEsattoriali;
+    public Set<CartellaEsattoriale> getCartelle() {
+        return cartelle;
     }
 
-    public void setCartelleEsattoriali(List<CartellaEsattoriale> cartelleEsattoriali) {
-        this.cartelleEsattoriali = cartelleEsattoriali;
+    public void setCartelle(Set<CartellaEsattoriale> cartelle) {
+        this.cartelle = cartelle;
     }
 }
